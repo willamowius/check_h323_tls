@@ -27,13 +27,20 @@ Options:
      --tls-cert           : TLS Certificate File.
      --tls-privkey        : TLS Private Key File.
      --tls-passphrase     : TLS Private Key PassPhrase.
-     --tls-listenport     : TLS listen port (default: 0).
-  -i --interface ipnum    : Select interface to bind to.
-  -x --listenport         : Listening port (default 61720).
+  -u --user alias         : Alias to register (default: check_h323_tls).
+  -T --timeout sec        : Timeout for the whole check (default: 10).
   -t --trace              : Enable trace, use multiple times for more detail.
   -o --output             : File for trace output.
   -p --password pw        : Gatekeeper Password.
   -h --help               : This help message.
+
+The options -i, -x and --tls-listenport are still accepted, but ignored: the plugin
+doesn't open listening ports anymore, so many checks can run in parallel.
+
+Without --tls-cafile the certificate of the server is not verified at all. With --tls-cafile
+the certificate chain is verified, but not whether the certificate belongs to the host name.
+
+Exit codes: 0 = OK, 2 = CRITICAL, 3 = UNKNOWN (usage error)
 
 
 As Docker health check:
